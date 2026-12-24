@@ -10,9 +10,11 @@
   --terracotta: #bc7442;
   --ink: #4a2f20;
   --ink-soft: #694733;
+  --leaf: #2f4a37;
+  --bronze: #7a5634;
 
   /* The drawing's width: nearly the full phone width; on larger screens, as large as fits with the names in view */
-  --gw: clamp(17rem, min(94vw, 36rem, (100svh - 14rem) / 1.391), 36rem);
+  --gw: clamp(17rem, min(90vw, 36rem, (100svh - 14rem) / 1.391), 36rem);
   /* The drawing is 568 by 790 and its floor starts at y 625, so the earth rises that far behind it */
   --floor: calc(var(--gw) * 165 / 568);
   --pace: 0.8;
@@ -29,8 +31,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font: 500 1.125rem/1.5 "Cormorant Garamond", Georgia, serif;
-  font-variant-numeric: lining-nums;
+  font: 400 1.0625rem/1.55 Gelasio, Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -45,8 +46,10 @@ body::after {
   mix-blend-mode: multiply;
 }
 
+main { flex: 1; display: flex; flex-direction: column; }
+
 .card {
-  flex: 1;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,13 +72,13 @@ body::after {
 .greet {
   position: relative;
   margin: clamp(1.5rem, 5svh, 2.75rem) 1.5rem 0;
-  font: italic 500 clamp(1.15rem, 1rem + 0.5vw, 1.35rem)/1.3 "Cormorant Garamond", Georgia, serif;
+  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem)/1.35 Gelasio, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
 
 .title {
   position: relative;
-  margin: clamp(1.75rem, 5.5svh, 3.5rem) 0 clamp(0.5rem, 2svh, 1.5rem);
+  margin: clamp(1.25rem, 4svh, 3.5rem) 0 clamp(0.5rem, 2svh, 1.5rem);
   font: 400 clamp(2.5rem, 2rem + 2vw, 3.6rem)/1.25 Mandali, sans-serif;
   color: var(--terracotta);
 }
@@ -113,58 +116,133 @@ body::after {
 
 .names {
   margin: 0;
-  font: 500 clamp(2.3rem, 1.7rem + 2.4vw, 3.4rem)/1.1 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.01em;
-  color: var(--ink);
+  font: 500 clamp(2rem, 1.4rem + 2.2vw, 3rem)/1.12 Gelasio, Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+  color: var(--leaf);
 }
-.amp { font-style: italic; font-weight: 400; }
+/* Each name stays on one line; on a phone the second starts with the ampersand */
+.nm { display: inline-block; white-space: nowrap; }
+.amp { font-style: italic; font-weight: 400; color: var(--bronze); }
+
+/* Small sans labels over the serif, as on a printed card */
+.label {
+  display: block;
+  margin: 0 0 0.3rem;
+  font: 700 0.6875rem/1.2 Lato, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
 
 .when, .where {
   margin: 0.9rem 0 0;
-  font: 500 clamp(1.1rem, 1rem + 0.35vw, 1.25rem)/1.4 "Cormorant Garamond", Georgia, serif;
-  font-variant-numeric: lining-nums;
+  font: 400 clamp(0.98rem, 0.92rem + 0.25vw, 1.1rem)/1.45 Gelasio, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
-.when { margin-top: 1rem; }
+.details { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 0 1.25rem; margin-top: 0.75rem; }
+.details::before { content: ""; grid-column: 2; grid-row: 1; align-self: stretch; width: 1px; background: rgba(74, 47, 32, 0.28); }
+.details .when, .details .where { grid-row: 1; margin: 0; }
+.details .when { grid-column: 1; text-align: right; }
+.details .where { grid-column: 3; text-align: left; }
 
-/* Wider screens: the day on the left, the place on the right, like a printed card */
-@media (min-width: 40rem) {
-  :root { --gw: clamp(17rem, min(92vw, 36rem, (100svh - 15rem) / 1.391), 36rem); }
-  .details { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 1.5rem; margin-top: 1rem; }
-  .details::before { content: ""; grid-column: 2; grid-row: 1; align-self: stretch; width: 1px; background: rgba(74, 47, 32, 0.3); }
-  .details .when { grid-column: 1; grid-row: 1; margin: 0; text-align: right; }
-  .details .where { grid-column: 3; grid-row: 1; margin: 0; text-align: left; }
+.wide { display: none; }
+
+/* Wide screens: the day and the place sit on the earth either side of the muggu, so the whole card fits one screen */
+@media (min-width: 60rem) {
+  :root { --gw: clamp(17rem, min(60vw, 36rem, (100svh - 17.5rem) / 1.391), 36rem); }
+  .title { margin-top: clamp(1.25rem, 4svh, 2.75rem); }
+  .wide { display: inline; }
+  .narrow { display: none; }
+  .details {
+    position: absolute;
+    inset: calc(var(--floor) * 0.42) 0 auto;
+    grid-template-columns: 1fr calc(var(--gw) * 0.84) 1fr;
+    margin: 0;
+  }
+  .details::before { content: none; }
+  .details .when { padding-right: 1rem; }
+  .details .where { padding-left: 1rem; }
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
-  margin: 1.5rem 0 0;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0;
 }
 .btn {
-  padding: 0.55em 1.35em 0.5em;
+  padding: 0.55em 0.95em;
   border: 1px solid rgba(74, 47, 32, 0.4);
   border-radius: 999px;
   background: rgba(251, 248, 241, 0.4);
   color: var(--ink);
-  font: 600 1.05rem/1.2 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.02em;
+  font: 400 0.95rem/1.2 Gelasio, Georgia, "Times New Roman", serif;
   text-decoration: none;
   transition: background-color 0.2s, border-color 0.2s;
 }
 .btn:hover { background: var(--paper-hi); border-color: rgba(74, 47, 32, 0.65); }
 .btn:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+button.btn { cursor: pointer; }
 
-/* ---------- The garden grows in once: the muggu is drawn first, then the wall, the lamps and the fire,
-   the two of them, the banana and the lotus, every leaf from the floor upwards, and the thoranam.
-   The words come last. ---------- */
-@keyframes wall { from { opacity: 0; transform: scaleY(0.15); } }
-@keyframes grow { from { transform: scale(0); } }
-@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
-@keyframes rise { from { opacity: 0; transform: translateY(0.5rem); } }
-@keyframes draw { from { stroke-dashoffset: 1; } }
+/* ---------- Gifts: a short directory of causes, one screen ---------- */
+.gifts {
+  position: relative;
+  padding: clamp(2.5rem, 8svh, 4.5rem) 1.5rem calc(clamp(2rem, 6svh, 3.5rem) + env(safe-area-inset-bottom));
+  background: linear-gradient(#efdcc2, var(--paper) 35%);
+  text-align: center;
+}
+.gifts-title {
+  margin: 0.4rem auto 0;
+  max-width: 22ch;
+  font: 500 clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem)/1.18 Gelasio, Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+  color: var(--leaf);
+  text-wrap: balance;
+}
+.gifts-note { margin: 0.6rem auto 0; max-width: 34rem; color: var(--ink-soft); text-wrap: balance; }
+.causes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: 0 1.5rem;
+  max-width: 56rem;
+  margin: clamp(1.25rem, 4svh, 2rem) auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.cause {
+  display: block;
+  height: 100%;
+  padding: 0.75rem 0.5rem 0.8rem;
+  border-top: 1px solid rgba(74, 47, 32, 0.22);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.cause:hover { background: rgba(225, 192, 154, 0.35); }
+.cause:focus-visible { outline: 2px solid var(--terracotta); outline-offset: -2px; }
+.cause-name { display: block; font: 500 1.125rem/1.3 Gelasio, Georgia, "Times New Roman", serif; color: var(--leaf); }
+.cause-note { display: block; margin-top: 0.1rem; font-size: 0.95rem; line-height: 1.35; color: var(--ink-soft); }
+.replay { margin-top: clamp(1.5rem, 4svh, 2.25rem); }
+
+/* ---------- The card builds once, in hard cuts at the same moments as the painted reel it follows:
+   the floor, the lamps and the fire at 0.37 s, the two of them and the banana at 1.43 s, the lotus at 2.4 s,
+   every leaf on the wall at 3.5 s, and the words a frame later. The fire keeps burning after that. ---------- */
+@keyframes cut { from { opacity: 0; } to { opacity: 1; } }
+/* Three drawings of the fire shown in turn, as a hand-drawn flame does */
+@keyframes boil { 0% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+@keyframes sway {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  50% { transform: scale(0.97, 1.04) skewX(-1.5deg); }
+  100% { transform: scale(1.03, 0.97) skewX(1.5deg); }
+}
+@keyframes ember {
+  from { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--dx, 0px), -46px); }
+}
+@keyframes glow { from { opacity: 0.85; } to { opacity: 1; } }
 @keyframes flicker {
   0% { transform: scale(1, 1); }
   45% { transform: scale(0.93, 1.07); }
@@ -172,18 +250,23 @@ body::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .g-wall { transform-origin: 300px 630px; animation: wall 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
-  .stem { stroke-dasharray: 1; animation: draw 1.3s cubic-bezier(0.3, 0.6, 0.3, 1) calc(var(--d) * var(--pace)) both; }
-  .lf { transform-origin: 0 0; animation: grow 0.8s cubic-bezier(0.25, 0.9, 0.3, 1.12) calc(var(--d) * var(--pace)) both; }
-  .pop { animation: pop 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) * var(--pace)) both; }
-  .flame {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: pop 0.5s ease calc(var(--d) * var(--pace)) both, flicker 1.4s ease-in-out calc(var(--d) * var(--pace) + 0.5s) infinite alternate;
-  }
-  .lamp-flame { animation-duration: 0.5s, 2.1s; }
-  .greet, .title { animation: rise 1s ease 2.3s both; }
-  .ground > * { animation: rise 0.9s ease 2.6s both; }
-  .ground > .details { animation-delay: 2.75s; }
-  .ground > .actions { animation-delay: 3s; }
+  html { scroll-behavior: smooth; }
+  .g-wall, .g-glow, .g-muggu, .g-floor, .g-homam, .g-front-items, .ground { animation: cut 0s 0.37s both; }
+  .g-couple, .g-banana { animation: cut 0s 1.43s both; }
+  .g-lotus { animation: cut 0s 2.4s both; }
+  .g-back, .g-front, .g-palms, .g-thoranam { animation: cut 0s 3.5s both; }
+  .greet, .title, .ground > * { animation: cut 0s 3.53s both; }
+
+  .fire-frame { animation: boil 0.36s step-end infinite; }
+  .fire-frame:nth-child(2) { animation-delay: -0.12s; }
+  .fire-frame:nth-child(3) { animation-delay: -0.24s; }
+  .fire-body { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 1.1s ease-in-out infinite alternate; }
+  .ember { transform-box: fill-box; animation: ember 1.6s ease-out infinite; }
+  .g-glow > * { animation: glow 0.9s ease-in-out infinite alternate; }
+  .lamp-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 2.1s ease-in-out infinite alternate; }
+}
+/* Without motion the fire is one still drawing */
+@media (prefers-reduced-motion: reduce) {
+  .fire-frame + .fire-frame { display: none; }
+  .ember { display: none; }
 }

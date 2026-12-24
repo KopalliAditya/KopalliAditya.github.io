@@ -9,7 +9,7 @@ if (guest && guest.trim()) {
 
 // ---------- Add to calendar (.ics) ----------
 const EVENT = {
-  title: "Wedding (muhurtham), Aishu & Aditya",
+  title: "Wedding (muhurtham), Aishwarya Acharya & Aditya Kopalli",
   start: "20270222T183000Z", end: "20270222T213000Z",
   where: "Shiva-Vishnu Temple, 1232 Arrowhead Ave, Livermore, CA 94551",
   about: "Muhurtham at 10:30 in the morning.",
@@ -33,4 +33,11 @@ document.querySelector("[data-ics]").addEventListener("click", (e) => {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ---------- Replay ----------
+// Every animation on the page is CSS, so setting each back to its start plays the invitation again.
+document.querySelector("[data-replay]").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => document.getAnimations().forEach((a) => { a.currentTime = 0; }), 450);
 });

@@ -1,12 +1,16 @@
-# Aishu & Aditya's wedding website
+# Aishwarya Acharya & Aditya Kopalli's wedding website
 
-One page, like a printed invitation: ముహూర్తం, a drawing of the two of them at the homam in a garden, and the day, time and place below. She is drawn in a Goda Devi look: a side kondai with jasmine, a parrot and a purple silk saree. He wears a maroon pancha. Plain HTML, CSS and JS. No build step, no framework. Open `index.html` in a browser or run:
+Two screens. The first is the invitation: ముహూర్తం, a drawing of the two of them at the homam in a garden, and the day, time and place. She kneels in a cream saree with a long jasmine braid; he wears a cream kurta with a pink kanduva. The second is a short gift directory: six causes, each linking to its own donation page. Plain HTML, CSS and JS. No build step, no framework. Open `index.html` in a browser or run:
 
 ```sh
 python3 -m http.server 8742   # then visit http://localhost:8742
 ```
 
-When the page opens, the drawing builds once. The muggu is drawn first. Then come the wall, the lamps and the fire, the two of them, the banana and the lotus, and the leaves from the floor up. The mango-leaf thoranam goes up last. The words come after the drawing. Guests who have turned off animations on their phone see the finished card straight away.
+When the page opens, the drawing builds once in hard cuts, timed like the painted reel it follows: the wall, the floor, the lamps and the fire at 0.37 s, the two of them and the banana at 1.43 s, the lotus at 2.4 s, every leaf at 3.5 s, then the words. The fire keeps burning: three drawings of it take turns, with sparks rising. Guests who have turned off animations on their phone see the finished card straight away.
+
+## Gifts
+
+The "Gifts" button, or a link ending in `#gifts`, opens the list of causes. To change one, edit the `causes` list in `index.html`: the name, one line about it, and the link to its donation page.
 
 ## Personal links
 
@@ -36,7 +40,7 @@ A custom domain such as `aishuandaditya.com` costs ~$10–12 a year from Cloudfl
 - `index.html`: the words. The drawing sits between `garden:start` and `garden:end`; it is generated, so leave that block as it is
 - `styles.css`: colours and fonts at the top (paper, clay, terracotta, ink), then the layout and the animation of the garden growing in
 - `script.js`: the personal greeting and the "Add to calendar" file
-- `assets/fonts/`: Cormorant Garamond and Mandali, self-hosted (SIL Open Font License), so the site loads without Google
+- `assets/fonts/`: Gelasio (a free twin of Georgia), Lato for the small labels and Mandali for Telugu, self-hosted (SIL Open Font License), so the site loads without Google
 - `assets/og.jpg`: the preview image shown when the link is shared. Regenerate it if the invitation changes
 
 The drawing is vector, so it stays sharp on any screen, 4K included. It was drawn for this site in the style of a hand-painted South Indian invitation, so no credit is needed.
