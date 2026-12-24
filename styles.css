@@ -1,0 +1,189 @@
+/* Aishu & Aditya, the wedding invitation.
+   One card: ముహూర్తం, a garden drawn in gouache colours with the two of them at the homam,
+   and the day, time and place set on the earthen floor below. */
+
+:root {
+  --paper: #f4ede1;
+  --paper-hi: #fbf8f1;
+  --earth: #e1c09a;
+  --earth-deep: #cfa57c;
+  --terracotta: #bc7442;
+  --ink: #4a2f20;
+  --ink-soft: #694733;
+
+  /* The drawing's width: nearly the full phone width; on larger screens, as large as fits with the names in view */
+  --gw: clamp(17rem, min(94vw, 36rem, (100svh - 14rem) / 1.391), 36rem);
+  /* The drawing is 568 by 790 and its floor starts at y 625, so the earth rises that far behind it */
+  --floor: calc(var(--gw) * 165 / 568);
+  --pace: 0.8;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.125rem/1.5 "Cormorant Garamond", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper grain over everything, drawn once and tiled */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .13 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* The lighter, torn sheet across the top */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(3rem, 9svh, 5.5rem);
+  background: var(--paper-hi);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0%200H400L400.0%2021.8L395.0%2019.2L388.2%2018.0L380.0%2018.1L372.5%2019.0L366.9%2021.8L363.5%2022.4L354.1%2023.6L347.5%2028.2L340.0%2029.4L330.6%2026.8L321.7%2025.1L316.7%2025.0L307.1%2026.7L298.0%2022.3L291.0%2022.8L286.7%2024.5L281.1%2025.3L271.6%2023.9L265.8%2023.0L259.8%2022.3L252.5%2021.5L246.3%2023.3L238.9%2023.0L231.1%2025.7L223.1%2024.6L217.7%2022.8L209.1%2024.6L200.4%2022.5L196.3%2021.3L191.7%2019.7L185.5%2020.3L176.1%2025.3L166.9%2027.8L162.0%2022.8L158.4%2020.4L153.8%2021.7L146.0%2021.1L141.4%2020.2L137.5%2017.5L128.1%2021.2L125.0%2021.8L115.2%2023.7L110.3%2020.4L103.4%2018.9L95.5%2019.6L92.3%2018.1L88.3%2019.4L85.1%2022.0L75.1%2024.8L69.2%2023.0L60.0%2020.8L54.2%2024.5L48.7%2025.8L43.4%2026.5L39.0%2026.9L29.0%2027.4L19.6%2024.7L15.7%2024.4L7.3%2027.3L3.0%2025.9L0.0%2024.0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0%200H400L400.0%2021.8L395.0%2019.2L388.2%2018.0L380.0%2018.1L372.5%2019.0L366.9%2021.8L363.5%2022.4L354.1%2023.6L347.5%2028.2L340.0%2029.4L330.6%2026.8L321.7%2025.1L316.7%2025.0L307.1%2026.7L298.0%2022.3L291.0%2022.8L286.7%2024.5L281.1%2025.3L271.6%2023.9L265.8%2023.0L259.8%2022.3L252.5%2021.5L246.3%2023.3L238.9%2023.0L231.1%2025.7L223.1%2024.6L217.7%2022.8L209.1%2024.6L200.4%2022.5L196.3%2021.3L191.7%2019.7L185.5%2020.3L176.1%2025.3L166.9%2027.8L162.0%2022.8L158.4%2020.4L153.8%2021.7L146.0%2021.1L141.4%2020.2L137.5%2017.5L128.1%2021.2L125.0%2021.8L115.2%2023.7L110.3%2020.4L103.4%2018.9L95.5%2019.6L92.3%2018.1L88.3%2019.4L85.1%2022.0L75.1%2024.8L69.2%2023.0L60.0%2020.8L54.2%2024.5L48.7%2025.8L43.4%2026.5L39.0%2026.9L29.0%2027.4L19.6%2024.7L15.7%2024.4L7.3%2027.3L3.0%2025.9L0.0%2024.0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+
+.greet {
+  position: relative;
+  margin: clamp(1.5rem, 5svh, 2.75rem) 1.5rem 0;
+  font: italic 500 clamp(1.15rem, 1rem + 0.5vw, 1.35rem)/1.3 "Cormorant Garamond", Georgia, serif;
+  color: var(--ink-soft);
+}
+
+.title {
+  position: relative;
+  margin: clamp(1.75rem, 5.5svh, 3.5rem) 0 clamp(0.5rem, 2svh, 1.5rem);
+  font: 400 clamp(2.5rem, 2rem + 2vw, 3.6rem)/1.25 Mandali, sans-serif;
+  color: var(--terracotta);
+}
+.greet:not([hidden]) + .title { margin-top: clamp(0.5rem, 2svh, 1.25rem); }
+
+.garden {
+  position: relative;
+  z-index: 1;
+  width: var(--gw);
+  margin-bottom: calc(-1 * var(--floor));
+}
+.garden-art { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* The earthen floor: a wash of clay that lightens towards the bottom */
+.ground {
+  align-self: stretch;
+  flex: 1;
+  position: relative;
+  padding: calc(var(--floor) + clamp(1rem, 3svh, 2rem)) 1.5rem calc(clamp(1.75rem, 4.5svh, 3rem) + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(60% 40% at 18% 12%, rgba(196, 150, 105, 0.45), transparent 70%),
+    radial-gradient(50% 35% at 86% 30%, rgba(196, 150, 105, 0.35), transparent 70%),
+    linear-gradient(var(--earth) 30%, #e8cfaf 75%, #efdcc2);
+}
+.ground::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem 0 auto;
+  height: 1.2rem;
+  background: var(--earth);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9C30 6 52 11 84 8S140 4 172 9S236 12 268 7S334 5 360 10S392 8 400 8V20H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9C30 6 52 11 84 8S140 4 172 9S236 12 268 7S334 5 360 10S392 8 400 8V20H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+.ground > * { position: relative; }
+
+.names {
+  margin: 0;
+  font: 500 clamp(2.3rem, 1.7rem + 2.4vw, 3.4rem)/1.1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.amp { font-style: italic; font-weight: 400; }
+
+.when, .where {
+  margin: 0.9rem 0 0;
+  font: 500 clamp(1.1rem, 1rem + 0.35vw, 1.25rem)/1.4 "Cormorant Garamond", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  color: var(--ink-soft);
+}
+.when { margin-top: 1rem; }
+
+/* Wider screens: the day on the left, the place on the right, like a printed card */
+@media (min-width: 40rem) {
+  :root { --gw: clamp(17rem, min(92vw, 36rem, (100svh - 15rem) / 1.391), 36rem); }
+  .details { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 1.5rem; margin-top: 1rem; }
+  .details::before { content: ""; grid-column: 2; grid-row: 1; align-self: stretch; width: 1px; background: rgba(74, 47, 32, 0.3); }
+  .details .when { grid-column: 1; grid-row: 1; margin: 0; text-align: right; }
+  .details .where { grid-column: 3; grid-row: 1; margin: 0; text-align: left; }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+.btn {
+  padding: 0.55em 1.35em 0.5em;
+  border: 1px solid rgba(74, 47, 32, 0.4);
+  border-radius: 999px;
+  background: rgba(251, 248, 241, 0.4);
+  color: var(--ink);
+  font: 600 1.05rem/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.btn:hover { background: var(--paper-hi); border-color: rgba(74, 47, 32, 0.65); }
+.btn:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+
+/* ---------- The garden grows in once: the muggu is drawn first, then the wall, the lamps and the fire,
+   the two of them, the banana and the lotus, every leaf from the floor upwards, and the thoranam.
+   The words come last. ---------- */
+@keyframes wall { from { opacity: 0; transform: scaleY(0.15); } }
+@keyframes grow { from { transform: scale(0); } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.5rem); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes flicker {
+  0% { transform: scale(1, 1); }
+  45% { transform: scale(0.93, 1.07); }
+  100% { transform: scale(1.04, 0.95); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .g-wall { transform-origin: 300px 630px; animation: wall 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
+  .stem { stroke-dasharray: 1; animation: draw 1.3s cubic-bezier(0.3, 0.6, 0.3, 1) calc(var(--d) * var(--pace)) both; }
+  .lf { transform-origin: 0 0; animation: grow 0.8s cubic-bezier(0.25, 0.9, 0.3, 1.12) calc(var(--d) * var(--pace)) both; }
+  .pop { animation: pop 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) * var(--pace)) both; }
+  .flame {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: pop 0.5s ease calc(var(--d) * var(--pace)) both, flicker 1.4s ease-in-out calc(var(--d) * var(--pace) + 0.5s) infinite alternate;
+  }
+  .lamp-flame { animation-duration: 0.5s, 2.1s; }
+  .greet, .title { animation: rise 1s ease 2.3s both; }
+  .ground > * { animation: rise 0.9s ease 2.6s both; }
+  .ground > .details { animation-delay: 2.75s; }
+  .ground > .actions { animation-delay: 3s; }
+}
