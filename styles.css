@@ -19,10 +19,12 @@
   --sheet: 251, 248, 241;
   --clod: 196, 150, 105;
 
-  /* The drawing's width: nearly the full phone width; on larger screens, as large as fits with the names in view */
-  --gw: clamp(17rem, min(90vw, 36rem, (100svh - 17.75rem) / 1.391), 36rem);
+  /* The drawing's width: the phone's width between the two poles; on larger screens, as large as fits with the names in view */
+  --gw: clamp(17rem, min(90vw, 100vw - 1.4 * var(--pw), 36rem, (100svh - 17.75rem) / 1.391), 36rem);
   /* The drawing is 568 by 790 and its floor starts at y 625, so the earth rises that far behind it */
   --floor: calc(var(--gw) * 165 / 568);
+  /* the width of each flower pole at the edges; the pole itself is about 0.42 of it, the rest is the crown and strings */
+  --pw: clamp(2.75rem, 7.5vw, 8.5rem);
   --pace: 0.8;
 }
 
@@ -56,7 +58,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.0625rem/1.55 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: 400 1.0625rem/1.55 Gelasio, Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -98,16 +100,18 @@ main { flex: 1; display: flex; flex-direction: column; }
 .greet {
   position: relative;
   margin: clamp(1.5rem, 5svh, 2.75rem) 1.5rem 0;
-  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem)/1.35 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem)/1.35 Gelasio, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
 
 .title {
   position: relative;
   margin: clamp(1.25rem, 4svh, 3.5rem) 0 clamp(0.5rem, 2svh, 1.5rem);
-  font: 400 clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem)/1.3 Mandali, sans-serif;
+  font: 400 clamp(2.15rem, 1.7rem + 1.8vw, 3.1rem)/1.3 Mandali, sans-serif;
   color: var(--terracotta);
 }
+/* The heading is drawn as an SVG so it can look stitched; it is as tall as 1.68 lines of the title's type */
+.maggam { display: block; width: auto; height: 1.68em; margin: -0.2em auto -0.25em; overflow: visible; }
 .greet, .title { z-index: 3; }
 .greet:not([hidden]) + .title { margin-top: clamp(0.5rem, 2svh, 1.25rem); }
 
@@ -144,13 +148,13 @@ main { flex: 1; display: flex; flex-direction: column; }
 /* The one line that says what this is, above the names */
 .invite {
   margin: 0 0 0.35rem;
-  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem)/1.3 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem)/1.3 Gelasio, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
 
 .names {
   margin: 0;
-  font: 500 clamp(2rem, 1.4rem + 2.2vw, 3rem)/1.12 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: 500 clamp(2rem, 1.4rem + 2.2vw, 3rem)/1.12 Gelasio, Georgia, "Times New Roman", serif;
   letter-spacing: -0.01em;
   color: var(--leaf);
 }
@@ -162,7 +166,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .label {
   display: block;
   margin: 0 0 0.3rem;
-  font: 700 0.6875rem/1.2 Lato, Mandali, "Helvetica Neue", Arial, sans-serif;
+  font: 700 0.6875rem/1.2 Lato, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--bronze);
@@ -170,7 +174,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 .when, .where {
   margin: 0.9rem 0 0;
-  font: 400 clamp(0.98rem, 0.92rem + 0.25vw, 1.1rem)/1.45 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: 400 clamp(0.98rem, 0.92rem + 0.25vw, 1.1rem)/1.45 Gelasio, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
 .details { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 0 1.25rem; margin-top: 0.75rem; }
@@ -183,7 +187,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 /* Wide screens: the day and the place sit on the earth either side of the muggu, so the whole card fits one screen */
 @media (min-width: 60rem) {
-  :root { --gw: clamp(17rem, min(60vw, 36rem, (100svh - 28rem) / 1.391), 36rem); }
+  :root { --gw: clamp(17rem, min(60vw, 36rem, (100svh - 28.75rem) / 1.391), 36rem); }
   .ground { padding-top: calc(var(--floor) + 0.5rem); }
   .names { line-height: 1.04; }
   .actions { margin-top: 0.9rem; }
@@ -203,12 +207,11 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 /* Short laptop screens: smaller type so the whole card still fits */
 @media (min-width: 60rem) and (max-height: 50rem) {
-  :root { --gw: clamp(15rem, min(60vw, 36rem, (100svh - 24.25rem) / 1.391), 36rem); }
-  .title { margin-top: 1rem; font-size: 2.1rem; }
+  :root { --gw: clamp(13.5rem, min(60vw, 36rem, (100svh - 25.25rem) / 1.391), 36rem); }
+  .title { margin-top: 1rem; font-size: 2.3rem; }
   .ground { padding-top: calc(var(--floor) + 2.1rem); }
   .invite { font-size: 1rem; }
   .names { font-size: 2.4rem; }
-  .blessing { margin-top: 0.6rem; }
 }
 
 .actions {
@@ -224,13 +227,14 @@ main { flex: 1; display: flex; flex-direction: column; }
   border-radius: 999px;
   background: rgba(var(--sheet), 0.4);
   color: var(--ink);
-  font: 400 0.95rem/1.2 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: 400 0.95rem/1.2 Gelasio, Georgia, "Times New Roman", serif;
   text-decoration: none;
   transition: background-color 0.2s, border-color 0.2s;
 }
 /* Narrow phones: the four buttons sit two by two */
 @media (max-width: 30rem) {
-  .ground { padding-inline: 0.75rem; }
+  .ground { padding-inline: calc(var(--pw) * 0.6); }
+  .details { column-gap: 0.7rem; }
   .title { margin-top: 3.25rem; }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; max-width: 20rem; margin-inline: auto; }
   .btn { padding: 0.5em 0.75em; font-size: 0.875rem; }
@@ -239,17 +243,14 @@ main { flex: 1; display: flex; flex-direction: column; }
 .btn:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
 button.btn { cursor: pointer; }
 
-/* The closing blessing: may you live a hundred years */
-.blessing {
-  margin: clamp(0.9rem, 2.5svh, 1.5rem) 0 0;
-  font: 400 clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem)/1.3 Mandali, sans-serif;
-  color: var(--terracotta);
+/* Under శ్రీరస్తు శుభమస్తు, its meaning in English, small and in brackets */
+.gloss {
+  display: block;
+  margin-top: 0.1rem;
+  font: italic 400 clamp(0.85rem, 0.8rem + 0.2vw, 0.95rem)/1.35 Gelasio, Georgia, "Times New Roman", serif;
+  color: var(--ink-soft);
 }
 
-/* Telugu has no italic or capitals, and its stacked letters need more room between lines */
-:lang(te) .invite, :lang(te) .greet { font-style: normal; }
-:lang(te) .invite, :lang(te) .when, :lang(te) .where, :lang(te) .gifts-note { line-height: 1.6; }
-:lang(te) .label { font-size: 0.8125rem; letter-spacing: 0.02em; }
 
 /* ---------- The gift catalogue: a second page listing the causes, one screen ---------- */
 .gifts {
@@ -262,7 +263,7 @@ button.btn { cursor: pointer; }
 .gifts-title {
   margin: 0 auto;
   max-width: 22ch;
-  font: 500 clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem)/1.18 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: 500 clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem)/1.18 Gelasio, Georgia, "Times New Roman", serif;
   letter-spacing: -0.01em;
   color: var(--leaf);
   text-wrap: balance;
@@ -290,11 +291,24 @@ button.btn { cursor: pointer; }
 }
 .cause:hover { background: rgba(var(--clod), 0.25); }
 .cause:focus-visible { outline: 2px solid var(--terracotta); outline-offset: -2px; }
-.cause-name { display: block; font: 500 1.125rem/1.3 Gelasio, Mandali, Georgia, "Times New Roman", serif; color: var(--leaf); }
+.cause-name { display: block; font: 500 1.125rem/1.3 Gelasio, Georgia, "Times New Roman", serif; color: var(--leaf); }
 .cause-note { display: block; margin-top: 0.1rem; font-size: 0.95rem; line-height: 1.35; color: var(--ink-soft); }
 .back { margin-top: clamp(1.5rem, 4svh, 2.25rem); }
+/* The music's licence credit, small, at the foot of the gift page */
+.credit { margin: clamp(1.25rem, 3svh, 2rem) auto 0; max-width: 34rem; font-size: 0.75rem; line-height: 1.45; color: var(--ink-soft); }
+.credit a { color: inherit; }
 
-/* ---------- Night mode and the language: two small pills in the corner ---------- */
+/* ---------- The two flower poles, standing at the left and right of the page and swaying from the foot ---------- */
+.pole-defs { position: absolute; }
+.pole { position: fixed; z-index: 2; top: 0; bottom: 0; width: var(--pw); pointer-events: none; transform-origin: 50% 100%; }
+.pole-l { --side: 1; left: 0; }
+.pole-r { --side: -1; right: 0; }
+.pole svg { position: absolute; left: 0; width: 100%; overflow: visible; }
+.pole-crown { top: 0; height: auto; }
+.pole-shaft { top: calc(var(--pw) * 34 / 80); height: calc(100% - var(--pw) * 60 / 80); overflow: hidden; }
+.pole-foot { bottom: 0; height: calc(var(--pw) * 32 / 80); }
+
+/* ---------- Night mode: a small round button in the corner ---------- */
 .controls {
   position: fixed;
   z-index: 20;
@@ -303,6 +317,8 @@ button.btn { cursor: pointer; }
   display: flex;
   gap: 0.4rem;
 }
+/* on the invitation it sits just inside the right-hand pole */
+[data-page="invite"] .controls { right: max(calc(var(--pw) + 0.25rem), env(safe-area-inset-right)); }
 .pill {
   display: inline-flex;
   align-items: center;
@@ -315,7 +331,7 @@ button.btn { cursor: pointer; }
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: var(--ink);
-  font: 400 0.875rem/1.2 Gelasio, Mandali, Georgia, "Times New Roman", serif;
+  font: 400 0.875rem/1.2 Gelasio, Georgia, "Times New Roman", serif;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -325,8 +341,6 @@ button.btn { cursor: pointer; }
 .night { justify-content: center; width: 2.25rem; padding: 0; }
 .night .sun, [data-theme="dark"] .night .moon { display: none; }
 [data-theme="dark"] .night .sun { display: inline; }
-.lang { padding: 0 0.8em; font-size: 0.8125rem; }
-
 /* ---------- Petals: rose, jasmine and marigold drifting down over the card ---------- */
 /* Above the drawing (layer 1) and below the words (layer 3), so they never cover the text */
 .petals { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
@@ -386,6 +400,8 @@ button.btn { cursor: pointer; }
 /* The thoranam in a breeze: each mango leaf and marigold string swings a little about where it is tied */
 @keyframes leaf-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes string-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+/* each pole sways mostly towards the middle, so its crown stays on the screen */
+@keyframes pole-sway { from { transform: rotate(calc(var(--side) * -0.3deg)); } to { transform: rotate(calc(var(--side) * 1.5deg)); } }
 @keyframes glow { from { opacity: 0.85; } to { opacity: 1; } }
 @keyframes flicker {
   0% { transform: scale(1, 1); }
@@ -403,6 +419,8 @@ button.btn { cursor: pointer; }
   .greet, .title, .ground > *, .controls.late { animation: cut 0s 3.53s both; }
   .sway { transform-box: view-box; animation: leaf-sway var(--sw) ease-in-out var(--sd) infinite alternate; }
   .sway-string { animation-name: string-sway; }
+  .pole { animation: pole-sway 5.5s ease-in-out infinite alternate; }
+  .pole-r { animation-delay: -2.75s; }
 
   .fire-frame { animation: boil 0.36s step-end infinite; }
   .fire-frame:nth-child(2) { animation-delay: -0.12s; }

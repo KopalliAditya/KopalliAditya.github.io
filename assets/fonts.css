@@ -22,7 +22,7 @@
   src: url(fonts/lato-700.woff2) format("woff2");
 }
 @font-face {
-  /* Telugu, for the headings and the Telugu version */
+  /* Telugu, for the heading */
   font-family: "Mandali";
   font-style: normal;
   font-weight: 400;

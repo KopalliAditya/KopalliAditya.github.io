@@ -1,3 +1,12 @@
+// ---------- Personal greeting ----------
+// A link like ?to=Lakshmi%20Aunty opens with "Dear Lakshmi Aunty,". Names are cut at 40 characters.
+const guest = (new URLSearchParams(location.search).get("to") || "").trim().slice(0, 40);
+if (guest) {
+  const greet = document.getElementById("greet");
+  greet.textContent = `Dear ${guest},`;
+  greet.hidden = false;
+}
+
 // ---------- Add to calendar (.ics) ----------
 const EVENT = {
   title: "Wedding (muhurtham), Aishwarya Acharya & Aditya Kopalli",
@@ -40,13 +49,14 @@ share.addEventListener("click", async () => {
     return;
   }
   await navigator.clipboard.writeText(url);
-  share.textContent = say("copied");
-  setTimeout(() => { share.textContent = say("share"); }, 2000);
+  share.textContent = "Link copied";
+  setTimeout(() => { share.textContent = "Share"; }, 2000);
 });
 
 // ---------- Music ----------
-// Always on, softly. Browsers only allow sound after a tap, so it starts on the guest's first tap or key press.
-// Web Audio loops the track without a gap; the file repeats seamlessly between 0.1 s and 72.1 s.
+// Always on, softly: nadaswaram and thavil recorded at a wedding in Chennai. Browsers only allow sound after a tap,
+// so it starts on the guest's first tap, click or key press. Web Audio loops the track without a gap; the file repeats
+// seamlessly between 0.1 s and 67.1 s.
 let audio;
 const track = fetch("assets/music.m4a").then((r) => r.arrayBuffer());
 function startMusic() {
@@ -60,16 +70,16 @@ function startMusic() {
     track
       .then((data) => new Promise((ok, fail) => audio.decodeAudioData(data, ok, fail)))
       .then((buffer) => {
-        const source = Object.assign(audio.createBufferSource(), { buffer, loop: true, loopStart: 0.1, loopEnd: 72.1 });
+        const source = Object.assign(audio.createBufferSource(), { buffer, loop: true, loopStart: 0.1, loopEnd: 67.1 });
         source.connect(gain);
         source.start(0, 0.1);
-        gain.gain.setTargetAtTime(0.5, audio.currentTime, 1.2);
+        gain.gain.setTargetAtTime(0.45, audio.currentTime, 1.5);
       });
   }
   audio.resume();
 }
-// Any tap or key press counts as the tap the browser waits for (a swipe to scroll does not)
-for (const type of ["pointerup", "keydown"]) document.addEventListener(type, () => { if (!audio || audio.state !== "running") startMusic(); });
+// Any tap, click or key press counts as the tap the browser waits for (a swipe to scroll does not)
+for (const type of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) document.addEventListener(type, () => { if (!audio || audio.state !== "running") startMusic(); });
 // Quiet while the guest is in another tab or app
 document.addEventListener("visibilitychange", () => {
   if (!audio) return;
