@@ -1,12 +1,12 @@
 # Aishwarya Acharya & Aditya Kopalli's wedding website
 
-Two screens. The first is the invitation: శ్రీరస్తు శుభమస్తు in gold maggam work, with its meaning in English beneath, a drawing of the two of them at the homam in a garden, and the day, time and place. Two tall poles wrapped in marigolds, jasmine and roses stand at the left and right of the page. She kneels in a cream saree with a long jasmine braid; he wears a cream kurta with a zardozi collar and a red kanduva. The second, `gifts.html`, is the gift registry: "The causes we care about", six causes, each linking to its own donation page. Plain HTML, CSS and JS. No build step, no framework. Open `index.html` in a browser or run:
+Two screens. The first is the invitation: శ్రీరస్తు శుభమస్తు in gold maggam work, with its meaning in English beneath, a drawing of the two of them at the homam in a garden under a mandapam, with a gold Ganesha vigraham in the arch at its top, and the day, time and place. On a computer the names stand to the left of the drawing and the day and place to the right, so the drawing can be large and the whole card fits one screen. Two tall poles wrapped in marigolds, jasmine and roses stand at the left and right of the page. She kneels in a cream saree with a long jasmine braid; he wears a cream kurta with a zardozi collar and a red kanduva. The second, `gifts.html`, is the gift registry: "The causes we care about", six causes, each linking to its own donation page. Plain HTML, CSS and JS. No build step, no framework. Open `index.html` in a browser or run:
 
 ```sh
 python3 -m http.server 8742   # then visit http://localhost:8742
 ```
 
-When the page opens, the drawing builds once in hard cuts, timed like the painted reel it follows: the wall, the floor, the lamps and the fire at 0.37 s, the two of them and the banana at 1.43 s, the lotus at 2.4 s, every leaf at 3.5 s, then the words. The two poles are there from the start and sway gently from their brass feet. The fire keeps burning: three drawings of it take turns, with sparks rising, and the mango leaves and marigolds of the thoranam sway a little. Guests who have turned off animations on their phone see the finished card straight away.
+When the page opens, the drawing builds once in hard cuts, timed like the painted reel it follows: the wall, the mandapam, the floor, the lamps and the fire at 0.37 s, the two of them and the banana at 1.43 s, the lotus at 2.4 s, every leaf at 3.5 s, then the words. The two poles are there from the start and sway gently from their brass feet. The fire keeps burning: three drawings of it take turns, with sparks rising, and the mango leaves and marigolds of the thoranam sway a little. Guests who have turned off animations on their phone see the finished card straight away.
 
 ## Music and night mode
 
