@@ -20,9 +20,9 @@
   --clod: 196, 150, 105;
 
   /* The drawing's width: the phone's width between the two poles; on larger screens, as large as fits with the names in view */
-  --gw: clamp(17rem, min(90vw, 100vw - 1.4 * var(--pw), 36rem, (100svh - 17.75rem) / 1.63), 36rem);
-  /* The drawing is 568 by 926 and its floor is 165 from the bottom, so the earth rises that far behind it */
-  --floor: calc(var(--gw) * 165 / 568);
+  --gw: clamp(17rem, min(90vw, 100vw - 1.4 * var(--pw), 36rem, (100svh - 17.75rem) / 1.81), 36rem);
+  /* The drawing is 568 by 1028 and the stage stands on the ground 92 from the bottom, so the earth rises that far behind it */
+  --floor: calc(var(--gw) * 92 / 568);
   /* the width of each flower pole at the edges; the pole itself is about 0.42 of it, the rest is the crown and strings */
   --pw: clamp(2.75rem, 7.5vw, 8.5rem);
   --pace: 0.8;
@@ -115,6 +115,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 .greet, .title { z-index: 3; }
 .greet:not([hidden]) + .title { margin-top: clamp(0.5rem, 2svh, 1.25rem); }
 
+/* The heading and the drawing; its foot is the ground line, where the stage and the two poles stand */
+.scene { align-self: stretch; position: relative; display: flex; flex-direction: column; align-items: center; }
+
 .garden {
   position: relative;
   z-index: 1;
@@ -185,33 +188,21 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 .wide { display: none; }
 
-/* Wide screens: the drawing stands in the middle as tall as the screen allows, the names on its left and the day,
-   the place and the buttons on its right, so the whole card fits one screen */
+/* Wide screens: the drawing as large as the screen allows, the words below it */
 @media (min-width: 60rem) {
-  :root {
-    --gw: clamp(17rem, min(100vw - 2 * var(--pw) - 37rem, 40rem, (100svh - 10rem) / 1.63), 40rem);
-    /* the width of each side column */
-    --col: calc((100vw - var(--gw)) / 2 - var(--pw) - 2rem);
-  }
-  .ground { padding: var(--floor) 0 1rem; }
-  .lede, .info {
-    position: absolute;
-    top: calc(var(--floor) - var(--gw) * 1.63 / 2);
-    width: var(--col);
-    translate: 0 -50%;
-  }
-  .lede { right: calc(50% + var(--gw) / 2 + 1rem); }
-  .info { left: calc(50% + var(--gw) / 2 + 1rem); }
-  .invite { margin-bottom: 0.6rem; }
-  .names { font-size: min(3rem, var(--col) / 8.4); line-height: 1.08; }
-  .title { margin-top: clamp(1rem, 3svh, 2.25rem); }
+  :root { --gw: clamp(17rem, min(100vw - 2 * var(--pw) - 4rem, 40rem, (100svh - 9rem) / 1.81), 40rem); }
+  .ground { padding-top: calc(var(--floor) + 1rem); }
   .wide { display: inline; }
   .narrow { display: none; }
-  .details { display: block; margin: 0; }
-  .details::before { content: none; }
-  .details .when, .details .where { text-align: center; }
-  .details .where { margin-top: 1.1rem; }
-  .info .actions { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0.5rem; margin-top: 1.4rem; }
+}
+
+/* Short laptop screens: a smaller heading so the drawing keeps its size */
+@media (min-width: 60rem) and (max-height: 50rem) {
+  :root { --gw: clamp(17rem, min(100vw - 2 * var(--pw) - 4rem, 40rem, (100svh - 7.5rem) / 1.81), 40rem); }
+  .title { margin-top: 0.75rem; margin-bottom: 0.4rem; font-size: 2.3rem; }
+}
+
+.actions { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0.5rem; margin-top: 1.4rem; }
 }
 
 /* Short laptop screens: a smaller heading so the drawing keeps its size */
@@ -308,12 +299,12 @@ button.btn { cursor: pointer; }
 
 /* ---------- The two flower poles, standing at the left and right of the page and swaying from the foot ---------- */
 .pole-defs { position: absolute; }
-.pole { position: fixed; z-index: 2; top: 0; bottom: 0; width: var(--pw); pointer-events: none; transform-origin: 50% 100%; }
+.pole { position: absolute; z-index: 2; top: 0; bottom: -0.35rem; width: var(--pw); pointer-events: none; transform-origin: 50% 100%; }
 .pole-l { --side: 1; left: 0; }
 .pole-r { --side: -1; right: 0; }
 .pole svg { position: absolute; left: 0; width: 100%; overflow: visible; }
 .pole-crown { top: 0; height: auto; }
-.pole-shaft { top: calc(var(--pw) * 34 / 80); height: calc(100% - var(--pw) * 60 / 80); overflow: hidden; }
+.pole .pole-shaft { top: calc(var(--pw) * 34 / 80); height: calc(100% - var(--pw) * 60 / 80); overflow: hidden; }
 .pole-foot { bottom: 0; height: calc(var(--pw) * 32 / 80); }
 
 /* ---------- Night mode: a small round button in the corner ---------- */
