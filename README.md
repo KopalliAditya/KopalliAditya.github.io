@@ -1,24 +1,26 @@
 # Aishwarya Acharya & Aditya Kopalli's wedding website
 
-Two screens. The first is the invitation: ముహూర్తం, a drawing of the two of them at the homam in a garden, and the day, time and place. She kneels in a cream saree with a long jasmine braid; he wears a cream kurta with a pink kanduva. The second, `gifts.html`, is the gift catalogue: "The causes we care about", six causes, each linking to its own donation page. Plain HTML, CSS and JS. No build step, no framework. Open `index.html` in a browser or run:
+Two screens. The first is the invitation: వాగర్థావివ సంపృక్తౌ, a drawing of the two of them at the homam in a garden, the day, time and place, and the blessing శతమానం భవతి at the foot. She kneels in a cream saree with a long jasmine braid; he wears a cream kurta with a pink kanduva. The second, `gifts.html`, is the gift registry: "The causes we care about", six causes, each linking to its own donation page. Plain HTML, CSS and JS. No build step, no framework. Open `index.html` in a browser or run:
 
 ```sh
 python3 -m http.server 8742   # then visit http://localhost:8742
 ```
 
-When the page opens, the drawing builds once in hard cuts, timed like the painted reel it follows: the wall, the floor, the lamps and the fire at 0.37 s, the two of them and the banana at 1.43 s, the lotus at 2.4 s, every leaf at 3.5 s, then the words. The fire keeps burning: three drawings of it take turns, with sparks rising. Guests who have turned off animations on their phone see the finished card straight away.
+When the page opens, the drawing builds once in hard cuts, timed like the painted reel it follows: the wall, the floor, the lamps and the fire at 0.37 s, the two of them and the banana at 1.43 s, the lotus at 2.4 s, every leaf at 3.5 s, then the words. The fire keeps burning: three drawings of it take turns, with sparks rising, and the mango leaves and marigolds of the thoranam sway a little. Guests who have turned off animations on their phone see the finished card straight away.
 
-## Music and night mode
+## Music, night mode and Telugu
 
-The music is on unless the guest turns it off with the button in the top corner. Browsers only allow sound after a tap, so it starts on the guest's first tap anywhere on the page, and it pauses when they switch away. It is nadaswaram and thavil, the mangala vadyam played at weddings: an 80-second loop cut from [Thakil & Nadaswaram during temple Deeparadhana](https://commons.wikimedia.org/wiki/File:Thakil_%26_Nadaswaram_during_temple_Deeparadhana.ogg) by Vis M, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That licence asks for credit, which is the small line at the bottom of `gifts.html`. The file is `assets/music.m4a`. To use a different track, replace it, change `loopEnd` in `script.js` to its length, and change the credit line.
+The music is always on, softly, with no button. Browsers only allow sound after a tap, so it starts on the guest's first tap anywhere on the page, and it pauses when they switch away. It is a slow lofi piece made for this site, so there is no licence to credit: electric piano chords, a flute in raga Mohanam, a soft beat and manjira, looping every 72 seconds. The file is `assets/music.m4a`. To use a different track, replace it and change `loopEnd` in `script.js` to its length.
 
-The moon button next to it switches night mode. Until a guest picks, the site follows their phone's dark setting; after that it remembers their choice.
+The two small buttons in the top corner switch night mode and the language. Until a guest picks, the site follows their phone's dark setting; after that it remembers their choice. The తెలుగు button shows both pages in Telugu and remembers that too. The words for both languages are in `lang.js`. The names stay in English.
 
-Once the card is finished, rose, jasmine and marigold petals drift down over it. Guests who have turned off animations don't see them, or the build.
+Once the card is finished, a few rose, jasmine and marigold petals drift down, behind the words so they never cover them. Guests who have turned off animations don't see them, or the build.
 
-## Gifts
+The Share button opens the phone's share sheet, or copies the link on a computer. It shares the plain link, without the guest's `?to=` name.
 
-The "Gift catalogue" button opens `gifts.html`, and a `?to=` greeting carries over to it and back. To change a cause, edit the `causes` list in `gifts.html`: the name, one line about it, and the link to its donation page.
+## Gift registry
+
+The "Gift registry" button opens `gifts.html`, and a `?to=` greeting carries over to it and back. To change a cause, edit the `causes` list in `gifts.html`: the name, one line about it, and the link to its donation page.
 
 ## Personal links
 
@@ -46,11 +48,12 @@ A custom domain such as `aishuandaditya.com` costs ~$10–12 a year from Cloudfl
 ## Files
 
 - `index.html`: the invitation. The drawing sits between `garden:start` and `garden:end`; it is generated, so leave that block as it is
-- `gifts.html`: the gift catalogue, the causes and their links
+- `gifts.html`: the gift registry, the causes and their links
 - `styles.css`: colours and fonts at the top (paper, clay, terracotta, ink), then the layout and the animation of the garden growing in
-- `script.js`: the personal greeting, the "Add to calendar" file, the music and the petals
+- `script.js`: the "Add to calendar" file, Share, the music and the petals
+- `lang.js`: the words in English and Telugu, the language button and the personal greeting
 - `theme.js`: night mode, on both pages
-- `assets/fonts/`: Gelasio (a free twin of Georgia), Lato for the small labels and Mandali for Telugu, self-hosted (SIL Open Font License), so the site loads without Google
+- `assets/fonts/`: Gelasio (a free twin of Georgia), Lato for the small labels and Mandali for Telugu, all self-hosted (SIL Open Font License), so the site loads without Google
 - `assets/og.jpg`: the preview image shown when the link is shared. Regenerate it if the invitation changes
 
 The drawing is vector, so it stays sharp on any screen, 4K included. It was drawn for this site in the style of a hand-painted South Indian invitation, so no credit is needed.

@@ -56,7 +56,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.0625rem/1.55 Gelasio, Georgia, "Times New Roman", serif;
+  font: 400 1.0625rem/1.55 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -98,16 +98,17 @@ main { flex: 1; display: flex; flex-direction: column; }
 .greet {
   position: relative;
   margin: clamp(1.5rem, 5svh, 2.75rem) 1.5rem 0;
-  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem)/1.35 Gelasio, Georgia, "Times New Roman", serif;
+  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem)/1.35 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
 
 .title {
   position: relative;
   margin: clamp(1.25rem, 4svh, 3.5rem) 0 clamp(0.5rem, 2svh, 1.5rem);
-  font: 400 clamp(2.5rem, 2rem + 2vw, 3.6rem)/1.25 Mandali, sans-serif;
+  font: 400 clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem)/1.3 Mandali, sans-serif;
   color: var(--terracotta);
 }
+.greet, .title { z-index: 3; }
 .greet:not([hidden]) + .title { margin-top: clamp(0.5rem, 2svh, 1.25rem); }
 
 .garden {
@@ -138,18 +139,18 @@ main { flex: 1; display: flex; flex-direction: column; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9C30 6 52 11 84 8S140 4 172 9S236 12 268 7S334 5 360 10S392 8 400 8V20H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9C30 6 52 11 84 8S140 4 172 9S236 12 268 7S334 5 360 10S392 8 400 8V20H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
 }
-.ground > * { position: relative; }
+.ground > * { position: relative; z-index: 3; }
 
 /* The one line that says what this is, above the names */
 .invite {
   margin: 0 0 0.35rem;
-  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem)/1.3 Gelasio, Georgia, "Times New Roman", serif;
+  font: italic 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem)/1.3 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
 
 .names {
   margin: 0;
-  font: 500 clamp(2rem, 1.4rem + 2.2vw, 3rem)/1.12 Gelasio, Georgia, "Times New Roman", serif;
+  font: 500 clamp(2rem, 1.4rem + 2.2vw, 3rem)/1.12 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   letter-spacing: -0.01em;
   color: var(--leaf);
 }
@@ -161,7 +162,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .label {
   display: block;
   margin: 0 0 0.3rem;
-  font: 700 0.6875rem/1.2 Lato, "Helvetica Neue", Arial, sans-serif;
+  font: 700 0.6875rem/1.2 Lato, Mandali, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--bronze);
@@ -169,7 +170,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 .when, .where {
   margin: 0.9rem 0 0;
-  font: 400 clamp(0.98rem, 0.92rem + 0.25vw, 1.1rem)/1.45 Gelasio, Georgia, "Times New Roman", serif;
+  font: 400 clamp(0.98rem, 0.92rem + 0.25vw, 1.1rem)/1.45 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   color: var(--ink-soft);
 }
 .details { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 0 1.25rem; margin-top: 0.75rem; }
@@ -182,7 +183,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 /* Wide screens: the day and the place sit on the earth either side of the muggu, so the whole card fits one screen */
 @media (min-width: 60rem) {
-  :root { --gw: clamp(17rem, min(60vw, 36rem, (100svh - 24.25rem) / 1.391), 36rem); }
+  :root { --gw: clamp(17rem, min(60vw, 36rem, (100svh - 28rem) / 1.391), 36rem); }
   .ground { padding-top: calc(var(--floor) + 0.5rem); }
   .names { line-height: 1.04; }
   .actions { margin-top: 0.9rem; }
@@ -202,11 +203,12 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 /* Short laptop screens: smaller type so the whole card still fits */
 @media (min-width: 60rem) and (max-height: 50rem) {
-  :root { --gw: clamp(15rem, min(60vw, 36rem, (100svh - 20rem) / 1.391), 36rem); }
-  .title { margin-top: 1rem; font-size: 2.6rem; }
-  .ground { padding-top: calc(var(--floor) + 1.25rem); }
+  :root { --gw: clamp(15rem, min(60vw, 36rem, (100svh - 24.25rem) / 1.391), 36rem); }
+  .title { margin-top: 1rem; font-size: 2.1rem; }
+  .ground { padding-top: calc(var(--floor) + 2.1rem); }
   .invite { font-size: 1rem; }
   .names { font-size: 2.4rem; }
+  .blessing { margin-top: 0.6rem; }
 }
 
 .actions {
@@ -222,19 +224,32 @@ main { flex: 1; display: flex; flex-direction: column; }
   border-radius: 999px;
   background: rgba(var(--sheet), 0.4);
   color: var(--ink);
-  font: 400 0.95rem/1.2 Gelasio, Georgia, "Times New Roman", serif;
+  font: 400 0.95rem/1.2 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   text-decoration: none;
   transition: background-color 0.2s, border-color 0.2s;
 }
-/* Narrow phones: the three buttons stay on one row */
+/* Narrow phones: the four buttons sit two by two */
 @media (max-width: 30rem) {
   .ground { padding-inline: 0.75rem; }
-  .actions { gap: 0.4rem; }
+  .title { margin-top: 3.25rem; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; max-width: 20rem; margin-inline: auto; }
   .btn { padding: 0.5em 0.75em; font-size: 0.875rem; }
 }
 .btn:hover { background: var(--paper-hi); border-color: rgba(var(--line), 0.65); }
 .btn:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
 button.btn { cursor: pointer; }
+
+/* The closing blessing: may you live a hundred years */
+.blessing {
+  margin: clamp(0.9rem, 2.5svh, 1.5rem) 0 0;
+  font: 400 clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem)/1.3 Mandali, sans-serif;
+  color: var(--terracotta);
+}
+
+/* Telugu has no italic or capitals, and its stacked letters need more room between lines */
+:lang(te) .invite, :lang(te) .greet { font-style: normal; }
+:lang(te) .invite, :lang(te) .when, :lang(te) .where, :lang(te) .gifts-note { line-height: 1.6; }
+:lang(te) .label { font-size: 0.8125rem; letter-spacing: 0.02em; }
 
 /* ---------- The gift catalogue: a second page listing the causes, one screen ---------- */
 .gifts {
@@ -247,7 +262,7 @@ button.btn { cursor: pointer; }
 .gifts-title {
   margin: 0 auto;
   max-width: 22ch;
-  font: 500 clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem)/1.18 Gelasio, Georgia, "Times New Roman", serif;
+  font: 500 clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem)/1.18 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   letter-spacing: -0.01em;
   color: var(--leaf);
   text-wrap: balance;
@@ -275,13 +290,11 @@ button.btn { cursor: pointer; }
 }
 .cause:hover { background: rgba(var(--clod), 0.25); }
 .cause:focus-visible { outline: 2px solid var(--terracotta); outline-offset: -2px; }
-.cause-name { display: block; font: 500 1.125rem/1.3 Gelasio, Georgia, "Times New Roman", serif; color: var(--leaf); }
+.cause-name { display: block; font: 500 1.125rem/1.3 Gelasio, Mandali, Georgia, "Times New Roman", serif; color: var(--leaf); }
 .cause-note { display: block; margin-top: 0.1rem; font-size: 0.95rem; line-height: 1.35; color: var(--ink-soft); }
 .back { margin-top: clamp(1.5rem, 4svh, 2.25rem); }
-.credit { margin: clamp(1.25rem, 3svh, 2rem) auto 0; max-width: 34rem; font-size: 0.75rem; line-height: 1.45; color: var(--ink-soft); }
-.credit a { color: inherit; }
 
-/* ---------- Night mode and music: two small pills in the corner ---------- */
+/* ---------- Night mode and the language: two small pills in the corner ---------- */
 .controls {
   position: fixed;
   z-index: 20;
@@ -302,7 +315,7 @@ button.btn { cursor: pointer; }
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: var(--ink);
-  font: 400 0.875rem/1.2 Gelasio, Georgia, "Times New Roman", serif;
+  font: 400 0.875rem/1.2 Gelasio, Mandali, Georgia, "Times New Roman", serif;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -312,17 +325,11 @@ button.btn { cursor: pointer; }
 .night { justify-content: center; width: 2.25rem; padding: 0; }
 .night .sun, [data-theme="dark"] .night .moon { display: none; }
 [data-theme="dark"] .night .sun { display: inline; }
-.music .bars, .music[data-on="true"] .note { display: none; }
-.music[data-on="true"] .bars { display: inline; }
-.bars rect { transform-box: fill-box; transform-origin: 50% 100%; }
-/* Narrow phones: the music pill keeps its icon, and its words go to screen readers only */
-@media (max-width: 30rem) {
-  .music { justify-content: center; width: 2.25rem; padding: 0; }
-  .music-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
+.lang { padding: 0 0.8em; font-size: 0.8125rem; }
 
 /* ---------- Petals: rose, jasmine and marigold drifting down over the card ---------- */
-.petals { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+/* Above the drawing (layer 1) and below the words (layer 3), so they never cover the text */
+.petals { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 .petal {
   position: absolute;
   top: -6vh;
@@ -362,7 +369,8 @@ button.btn { cursor: pointer; }
    the floor, the lamps and the fire at 0.37 s, the two of them and the banana at 1.43 s, the lotus at 2.4 s,
    every leaf on the wall at 3.5 s, and the words a frame later. The fire keeps burning after that. ---------- */
 @keyframes cut { from { opacity: 0; } to { opacity: 1; } }
-@keyframes level { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+/* The floor appears by visibility, not opacity: an opacity animation would gather its words into one layer below the petals */
+@keyframes show { from { visibility: hidden; } to { visibility: visible; } }
 /* Three drawings of the fire shown in turn, as a hand-drawn flame does */
 @keyframes boil { 0% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
 @keyframes sway {
@@ -375,6 +383,9 @@ button.btn { cursor: pointer; }
   20% { opacity: 1; }
   to { opacity: 0; transform: translate(var(--dx, 0px), -46px); }
 }
+/* The thoranam in a breeze: each mango leaf and marigold string swings a little about where it is tied */
+@keyframes leaf-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes string-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 @keyframes glow { from { opacity: 0.85; } to { opacity: 1; } }
 @keyframes flicker {
   0% { transform: scale(1, 1); }
@@ -384,14 +395,14 @@ button.btn { cursor: pointer; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .g-wall, .g-glow, .g-muggu, .g-floor, .g-homam, .g-front-items, .ground { animation: cut 0s 0.37s both; }
+  .g-wall, .g-glow, .g-muggu, .g-floor, .g-homam, .g-front-items { animation: cut 0s 0.37s both; }
+  .ground { animation: show 0s 0.37s both; }
   .g-couple, .g-banana { animation: cut 0s 1.43s both; }
   .g-lotus { animation: cut 0s 2.4s both; }
   .g-back, .g-front, .g-palms, .g-thoranam { animation: cut 0s 3.5s both; }
   .greet, .title, .ground > *, .controls.late { animation: cut 0s 3.53s both; }
-  .music[data-on="true"] .bars rect { animation: level 0.9s ease-in-out infinite alternate; }
-  .music[data-on="true"] .bars rect:nth-child(2) { animation-delay: -0.3s; }
-  .music[data-on="true"] .bars rect:nth-child(3) { animation-delay: -0.6s; }
+  .sway { transform-box: view-box; animation: leaf-sway var(--sw) ease-in-out var(--sd) infinite alternate; }
+  .sway-string { animation-name: string-sway; }
 
   .fire-frame { animation: boil 0.36s step-end infinite; }
   .fire-frame:nth-child(2) { animation-delay: -0.12s; }
