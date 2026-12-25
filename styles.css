@@ -20,9 +20,9 @@
   --clod: 196, 150, 105;
 
   /* The drawing's width: the phone's width between the two poles; on larger screens, as large as fits with the names in view */
-  --gw: clamp(17rem, min(90vw, 100vw - 1.4 * var(--pw), 36rem, (100svh - 17.75rem) / 1.81), 36rem);
-  /* The drawing is 568 by 1028 and the stage stands on the ground 92 from the bottom, so the earth rises that far behind it */
-  --floor: calc(var(--gw) * 92 / 568);
+  --gw: clamp(17rem, min(90vw, 100vw - 1.4 * var(--pw), 36rem, (100svh - 17.75rem) / 1.722), 36rem);
+  /* The drawing is 568 by 978 and the stage stands on the ground 91 from the bottom, so the earth rises that far behind it */
+  --floor: calc(var(--gw) * 91 / 568);
   /* the width of each flower pole at the edges; the pole itself is about 0.42 of it, the rest is the crown and strings */
   --pw: clamp(2.75rem, 7.5vw, 8.5rem);
   --pace: 0.8;
@@ -190,7 +190,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 /* Wide screens: the drawing as large as the screen allows, the words below it */
 @media (min-width: 60rem) {
-  :root { --gw: clamp(17rem, min(100vw - 2 * var(--pw) - 4rem, 40rem, (100svh - 9rem) / 1.81), 40rem); }
+  :root { --gw: clamp(17rem, min(100vw - 2 * var(--pw) - 4rem, 40rem, (100svh - 9rem) / 1.722), 40rem); }
   .ground { padding-top: calc(var(--floor) + 1rem); }
   .wide { display: inline; }
   .narrow { display: none; }
@@ -198,7 +198,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 /* Short laptop screens: a smaller heading so the drawing keeps its size */
 @media (min-width: 60rem) and (max-height: 50rem) {
-  :root { --gw: clamp(17rem, min(100vw - 2 * var(--pw) - 4rem, 40rem, (100svh - 7.5rem) / 1.81), 40rem); }
+  :root { --gw: clamp(17rem, min(100vw - 2 * var(--pw) - 4rem, 40rem, (100svh - 7.5rem) / 1.722), 40rem); }
   .title { margin-top: 0.75rem; margin-bottom: 0.4rem; font-size: 2.3rem; }
 }
 
@@ -410,7 +410,7 @@ button.btn { cursor: pointer; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .g-wall, .g-mandapam, .g-roof, .g-glow, .g-muggu, .g-floor, .g-homam, .g-front-items { animation: cut 0s 0.37s both; }
+  .g-wall, .g-stage, .g-mandapam, .g-roof, .g-glow, .g-muggu, .g-floor, .g-homam, .g-front-items { animation: cut 0s 0.37s both; }
   .ground { animation: show 0s 0.37s both; }
   .g-couple, .g-banana { animation: cut 0s 1.43s both; }
   .g-lotus { animation: cut 0s 2.4s both; }
